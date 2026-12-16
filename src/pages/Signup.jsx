@@ -17,7 +17,7 @@ function Signup() {
   const [showPassword, setShowPassword] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { isAuthenticated,loading} = useSelector((state) => state.auth);
+  const { isAuthenticated, isLoading: loading, error } = useSelector((state) => state.auth);
 
   const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(signupSchema),
@@ -112,7 +112,7 @@ function Signup() {
                 <Link to="/login" className="link link-primary ml-1 font-semibold">Login here</Link> 
               </span>
             </div>
-
+            {error && <div className="alert alert-error text-sm py-2"><span>{error}</span></div>}
             <button type='submit' className={`btn btn-primary mt-4 ${loading?'loading':''}`} disabled={loading}>
               {loading?'Signing Up...':'Sign Up'}
             </button>
